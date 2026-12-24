@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/curso-gdevelop-para-ninos",
+      "destination": "/curso-gdevelop-para-ninos/index.html"
+    },
+    {
       "source": "/blog/minecraft-seguridad-guia-padres",
       "destination": "/blog/minecraft-seguridad-guia-padres/index.html"
     },

@@ -26,3 +26,15 @@ for (const [path, page] of Object.entries(pages)) {
 assert.ok((await readFile('dist/app.html', 'utf8')).includes('noindex, nofollow'))
 assert.ok((await readFile('dist/404.html', 'utf8')).includes('noindex, follow'))
 console.log('SEO checks passed: ' + Object.keys(pages).length + ' routes, metadata, schema, sitemap, links, private shell and 404.')
+
+const gdPath = '/curso-gdevelop-para-ninos'
+const gd = newCourses.find(course => course.path === gdPath)
+assert.equal(gd.topics.length, 8)
+const gdHtml = await readFile('dist' + gdPath + '/index.html', 'utf8')
+for (const term of ['Lógica y videojuegos 2D', '8 clases individuales', 'no', 'JavaScript', 'No necesitas haber cursado Scratch', 'GAME%20DEV']) assert.ok(gdHtml.includes(term), 'GDevelop page missing ' + term)
+const home = await readFile('dist/index.html', 'utf8')
+assert.ok(home.includes('4 de') || home.includes('de 4:'), 'home has four route slides')
+assert.ok(home.includes('Ver nueva ruta · game dev'))
+const vercel = JSON.parse(await readFile('vercel.json', 'utf8'))
+assert.ok(vercel.rewrites.some(r => r.source === gdPath && r.destination === gdPath + '/index.html'))
+console.log('Game Dev course, keyword, carousel and public rewrite verified.')

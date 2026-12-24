@@ -165,6 +165,58 @@ export const articles = [
   ], sources: [['Edades y orientación para familias de Scratch', 'https://scratch.mit.edu/help/parents/']] },
 ]
 export const newCourses = [
+{
+  "path": "/curso-gdevelop-para-ninos",
+  "name": "Creación de videojuegos con GDevelop",
+  "firstLevel": "Lógica y videojuegos 2D",
+  "tag": "GAME DEV · NIVEL 1 · PENSAMIENTO LÓGICO",
+  "short": "Fortalece la lógica, el pensamiento matemático y la resolución de problemas. Tu hijo diseña reglas, toma decisiones y comprueba sus soluciones al crear un juego 2D.",
+  "intro": "¿Qué ocurre cuando tu hijo deja de limitarse a jugar y empieza a preguntarse por qué funciona un juego? Aprende a descomponer problemas, anticipar resultados y corregir errores. En 8 clases individuales en vivo de 45 minutos, crea un videojuego 2D con GDevelop como laboratorio de pensamiento lógico. Ruta independiente de Scratch, recomendada de 10 a 14 años.",
+  "topics": [
+    [
+      "1 · Mi primer videojuego",
+      "Escenas, objetos y movimientos. Programa una primera condición y su acción."
+    ],
+    [
+      "2 · Puntos y objetos",
+      "Crea variables y contadores para recoger objetos y sumar puntos sin duplicarlos."
+    ],
+    [
+      "3 · Obstáculos",
+      "Define colisiones y límites: prueba qué ocurre cuando el personaje encuentra una pared."
+    ],
+    [
+      "4 · Vidas y enemigos",
+      "Combina condiciones para detectar peligros y responder a ellos."
+    ],
+    [
+      "5 · Retos contra el tiempo",
+      "Usa temporizadores y comparaciones para crear desafíos."
+    ],
+    [
+      "6 · Misiones y escenarios",
+      "Programa una meta o portal que se active solo cuando se cumplan sus reglas."
+    ],
+    [
+      "7 · Victoria y derrota",
+      "Diseña estados del juego, pantallas finales y un reinicio."
+    ],
+    [
+      "8 · Presenta tu videojuego",
+      "Prueba, corrige un error, personaliza una mecánica y explica cómo funciona."
+    ]
+  ],
+  "requirements": "Computador con teclado y ratón, navegador actualizado y conexión a internet. No necesitas haber cursado Scratch ni comprar una licencia adicional para estas clases. Para menores de 13 años se requiere autorización y supervisión adulta y una cuenta gestionada por un adulto, según la política de GDevelop.",
+  "project": "Una aventura 2D personalizada con objetos coleccionables, obstáculos, vidas, puntuación y pantallas de victoria y derrota. Al presentar el proyecto, el estudiante explica qué regla creó, por qué la eligió y cómo verificó que funciona.",
+  "learningGoals": [
+    ["Pensar antes de programar", "Dividir un reto en pasos y anticipar las consecuencias de cada decisión."],
+    ["Razonar con reglas y números", "Usar variables, comparaciones y condiciones para construir soluciones coherentes."],
+    ["Aprender del error", "Probar una hipótesis, detectar qué falla, ajustar la regla y volver a probar."]
+  ],
+  "cta": "Consultar cupos de Game Dev",
+  "theme": "gdevelop",
+  "whatsappKeyword": "GAME DEV"
+},
   {
     "path": "/curso-creacion-paginas-web-para-ninos",
     "name": "Creación de páginas web",
@@ -216,14 +268,17 @@ export const learningRoutes = [
   { path: '/curso-scratch-para-ninos', name: 'Programación con Scratch', tag: '3 NIVELES · EXPLORADORES, NINJA Y MAESTRO', short: 'Crea videojuegos, animaciones e historias interactivas programando con bloques. Tres niveles para dar vida a sus ideas.' },
   ...newCourses,
 ]
-export const courseWhatsApp = name => 'https://wa.me/573193579832?text=' + encodeURIComponent('Hola, me interesa la ruta ' + name + ' de CODIKIDS. ¿Me cuentan los horarios, requisitos y cupos?')
+export const courseWhatsApp = name => {
+  const keyword = newCourses.find(course => course.name === name)?.whatsappKeyword
+  return 'https://wa.me/573193579832?text=' + encodeURIComponent('Hola, ' + (keyword ? keyword + '. Me interesa' : 'me interesa') + ' la ruta ' + name + ' de CODIKIDS. ¿Me cuentan los horarios, requisitos y cupos?')
+}
 
 export const pages = {
   '/comparte-tu-experiencia': { title: 'Comparte tu experiencia en CODIKIDS', description: 'Cuéntanos tu experiencia con las clases de CODIKIDS y comparte tu comentario con otras familias, con el nombre que elijas.' },
   ...Object.fromEntries(newCourses.map(course => [course.path, { title: course.name + ' para niños' + ' | CODIKIDS', description: course.short }])),
-  '/': { title: 'CODIKIDS | Programación para niños online en Colombia', description: 'Explora las rutas de CODIKIDS: Scratch con videojuegos, animaciones e historias interactivas, creación web y robótica para niños.' },
+  '/': { title: 'CODIKIDS | Programación para niños online en Colombia', description: 'Explora las rutas de CODIKIDS: Scratch con videojuegos, animaciones e historias interactivas, GDevelop, creación web y robótica para niños.' },
   '/curso-scratch-para-ninos': { title: 'Curso Scratch para niños online | CODIKIDS', description: 'Conoce Exploradores, Ninja y Maestro: 8 clases por nivel para crear videojuegos, animaciones e historias interactivas con Scratch.' },
-  '/programacion-para-ninos-ibague': { title: 'Programación para niños en Ibagué, online | CODIKIDS', description: 'CODIKIDS nació en Ibagué. Conoce nuestras rutas para niños: videojuegos, animaciones e historias con Scratch, creación web y robótica.' },
+  '/programacion-para-ninos-ibague': { title: 'Programación para niños en Ibagué, online | CODIKIDS', description: 'CODIKIDS nació en Ibagué. Conoce nuestras rutas para niños: videojuegos, animaciones e historias con Scratch, desarrollo de videojuegos con GDevelop, creación web y robótica.' },
   '/blog': { title: 'Blog de programación para niños | CODIKIDS', description: 'Guías para familias: Scratch vs Roblox Studio, beneficios de programar y edades para empezar con Scratch.' },
   ...Object.fromEntries(articles.map(a => ['/blog/' + a.slug, {title: a.title + ' | CODIKIDS', description: a.description}])),
 }
