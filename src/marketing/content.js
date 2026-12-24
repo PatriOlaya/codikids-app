@@ -169,7 +169,7 @@ export const newCourses = [
   "path": "/curso-gdevelop-para-ninos",
   "name": "Creación de videojuegos con GDevelop",
   "firstLevel": "Lógica y videojuegos 2D",
-  "tag": "GAME DEV · NIVEL 1 · PENSAMIENTO LÓGICO",
+  "tag": "CODIKIDS GAME DEV · NIVEL 1",
   "short": "Fortalece la lógica, el pensamiento matemático y la resolución de problemas. Tu hijo diseña reglas, toma decisiones y comprueba sus soluciones al crear un juego 2D.",
   "intro": "¿Qué ocurre cuando tu hijo deja de limitarse a jugar y empieza a preguntarse por qué funciona un juego? Aprende a descomponer problemas, anticipar resultados y corregir errores. En 8 clases individuales en vivo de 45 minutos, crea un videojuego 2D con GDevelop como laboratorio de pensamiento lógico. Ruta independiente de Scratch, recomendada de 10 a 14 años.",
   "topics": [

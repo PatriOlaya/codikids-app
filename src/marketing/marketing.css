@@ -32,3 +32,20 @@
 
 /* Game Dev has its own palette and a conceptual event illustration. */
 .m-home .m-route-gdevelop{background:#ffe4d8}.marketing .m-route-gdevelop .m-route-icon{color:#874038}.mh-gdevelop-art{background:linear-gradient(155deg,#ffe8dc,#dac6f4);padding:15px;display:grid;place-items:center}.mh-gdevelop-grid{background:#fff9f6;width:min(100%,400px);border:1px solid #bd9cbe;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #493a7133;color:#463568}.mh-gdevelop-scene{position:relative;min-height:100px;background:repeating-linear-gradient(0deg,#d2e9e7 0 1px,transparent 1px 25px),repeating-linear-gradient(90deg,#d2e9e7 0 1px,#eaf6f5 1px 25px);display:flex;align-items:center;justify-content:center;gap:20px;font-size:28px}.mh-gdevelop-scene i{color:#bf810a;font-size:32px;font-style:normal}.mh-gdevelop-scene em{color:#36735e;font-weight:900;font-size:18px;font-style:normal}.mh-gdevelop-scene b{font-size:40px}.mh-gdevelop-events{padding:10px 14px;font-size:11px;font-weight:800;line-height:1.45;display:grid;gap:5px}.mh-gdevelop-events>div{padding:7px 10px;border-radius:7px;background:#eadbf9}.mh-gdevelop-events>div:last-child{background:#cff0df}.mh-gdevelop-events>b{letter-spacing:.16em;color:#65528b}.m-home #rutas>.m-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.m-home #rutas>.m-grid{grid-template-columns:1fr}}
+
+/* GAME DEV's independent studio identity: deep ink, electric mint and lavender. */
+.marketing .m-route-gdevelop,.marketing.m-home .m-route-gdevelop{background:linear-gradient(145deg,#18243c,#26375b);color:#f3f7ff;border-color:#5b7199;box-shadow:0 12px 30px #1c2b4b20}
+.marketing .m-route-gdevelop h3,.marketing .m-route-gdevelop p,.marketing.m-home .m-route-gdevelop p{color:#f1f5fd}
+.marketing .m-route-gdevelop .m-label,.marketing.m-home .m-route-gdevelop .m-label,.marketing .m-route-gdevelop>a:last-child{color:#9ef6dc}
+.marketing .m-route-gdevelop .m-route-icon{background:#90efd4;border-radius:12px;color:#1d3a45;font:800 19px/1 system-ui;letter-spacing:-.06em}
+.marketing .m-route-gdevelop .m-secondary{color:#e9fffa;border-color:#87e3d5}
+.marketing.m-gdevelop-route .m-gdev-head{padding:clamp(2.3rem,6vw,5rem);border-radius:26px;background:radial-gradient(ellipse at 93% 10%,#4950a6 0,transparent 55%),#15243d;color:#f7fbff;max-width:1100px;margin:1.8rem auto;box-shadow:0 20px 50px #14284d15}
+.marketing.m-gdevelop-route .m-gdev-head h1{color:#f7fbff;font-family:var(--font-body);font-weight:900;line-height:1.08;letter-spacing:-.045em;max-width:770px}
+.marketing.m-gdevelop-route .m-gdev-head p{color:#dce7f9;max-width:780px}
+.marketing.m-gdevelop-route .m-gdev-head .m-label{color:#92ead8}
+.m-gdev-metrics{display:flex;flex-wrap:wrap;gap:1.2rem;margin:1.6rem 0;max-width:680px}
+.m-gdev-metrics span{border:1px solid #6b83aa;background:#203550aa;border-radius:9px;padding:10px 14px;font-size:.75rem;letter-spacing:.06em;display:flex;flex-direction:column;gap:5px;font-weight:750;color:#e3edfa}
+.m-gdev-metrics b{color:#a5f5dc;font-size:1.6rem;line-height:1.1}
+.marketing.m-gdevelop-route .m-section h2,.marketing.m-gdevelop-route .m-section h3{font-family:var(--font-body);font-weight:850;letter-spacing:-.025em}
+.mh-gdevelop-art{background:linear-gradient(155deg,#24365d,#111f36)}.mh-gdevelop-grid{background:#1d2e4b;color:#e5f0ff;border-color:#58749c}.mh-gdevelop-scene{background:repeating-linear-gradient(0deg,#476184 0 1px,transparent 1px 25px),repeating-linear-gradient(90deg,#476184 0 1px,#223c56 1px 25px)}.mh-gdevelop-scene em{color:#a2f5d8}.mh-gdevelop-events>b{color:#b4c9ef}.mh-gdevelop-events>div{background:#3d4f78}.mh-gdevelop-events>div:last-child{background:#235c58;color:#c3ffeb}
+@media(max-width:760px){.marketing.m-gdevelop-route .m-gdev-head{margin:1rem 12px;padding:1.6rem 1.3rem}.m-gdev-metrics{gap:7px}.m-gdev-metrics span{font-size:.64rem;padding:8px 9px}.m-gdev-metrics b{font-size:1.3rem}}
