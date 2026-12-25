@@ -19,7 +19,8 @@ for (const [path, page] of Object.entries(pages)) {
   }
   if (newCourses.some(course => course.path === path)) assert.ok(schema['@graph'].some(item => item['@type'] === 'Course'))
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)"/g)) {
-    if (href === '/entrar' || href.startsWith('/assets/') || href === '/images/codi-icon.png' || href.endsWith('.svg')) continue
+    if (href.startsWith('/images/')) { assert.ok((await readFile('dist' + href)).length > 0, path + ': missing image ' + href); continue }
+    if (href === '/entrar' || href.startsWith('/assets/') || href.endsWith('.svg')) continue
     assert.ok(pages[href], path + ': broken internal link ' + href)
   }
 }
