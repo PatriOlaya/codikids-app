@@ -19,7 +19,7 @@ for (const [path, page] of Object.entries(pages)) {
   }
   if (newCourses.some(course => course.path === path)) assert.ok(schema['@graph'].some(item => item['@type'] === 'Course'))
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)"/g)) {
-    if (href === '/entrar' || href.startsWith('/assets/') || href.endsWith('.svg')) continue
+    if (href === '/entrar' || href.startsWith('/assets/') || href === '/images/codi-icon.png' || href.endsWith('.svg')) continue
     assert.ok(pages[href], path + ': broken internal link ' + href)
   }
 }
@@ -38,3 +38,23 @@ assert.ok(home.includes('Ver nueva ruta · game dev'))
 const vercel = JSON.parse(await readFile('vercel.json', 'utf8'))
 assert.ok(vercel.rewrites.some(r => r.source === gdPath && r.destination === gdPath + '/index.html'))
 console.log('Game Dev course, keyword, carousel and public rewrite verified.')
+
+const intlPath = '/programacion-para-ninos-internacional'
+const intlHtml = await readFile('dist' + intlPath + '/index.html', 'utf8')
+assert.ok(home.includes('href="' + intlPath + '"'), 'homepage links to international page')
+assert.ok(home.includes('href="/programacion-para-ninos-ibague"'), 'Colombia local page preserved')
+assert.ok(intlHtml.includes('lang="es"'), 'international HTML in Spanish')
+assert.ok(intlHtml.includes('href="#paises"'), 'country selector CTA')
+for (const country of ['México', 'Panamá', 'Estados Unidos']) {
+  assert.ok(intlHtml.includes(country), 'international page missing ' + country)
+  assert.ok(intlHtml.includes(encodeURIComponent('Hola, escribo desde ' + country + '.')), 'country-prefilled WhatsApp missing ' + country)
+}
+assert.ok(intlHtml.includes('45 minutos por clase') && intlHtml.includes('8 clases por nivel de Scratch y Game Dev Lab'))
+assert.ok(vercel.rewrites.some(r => r.source === intlPath && r.destination === intlPath + '/index.html'))
+console.log('International page metadata, routing, country CTAs and local page preservation verified.')
+
+for (const term of ['/images/codi-2027.webp', 'guia-codi', '¿Por dónde empezamos?', 'Nunca ha programado', 'Ya ha usado Scratch', 'Quiere fortalecer su lógica', 'aria-controls="m-primary-nav"']) assert.ok(home.includes(term), '2027 homepage missing ' + term)
+assert.ok(home.includes('href="/entrar"'), 'student access preserved')
+assert.ok((await readFile('dist/images/codi-2027.webp')).length > 1000, 'Codi illustration copied')
+assert.ok((await readFile('dist/images/codi-icon.png')).length > 1000, 'Codi icon copied')
+console.log('CODIKIDS 2027 identity, Codi guide, navigation and student access verified.')

@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/programacion-para-ninos-internacional",
+      "destination": "/programacion-para-ninos-internacional/index.html"
+    },
+    {
       "source": "/curso-gdevelop-para-ninos",
       "destination": "/curso-gdevelop-para-ninos/index.html"
     },

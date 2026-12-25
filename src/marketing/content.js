@@ -169,7 +169,7 @@ export const newCourses = [
   "path": "/curso-gdevelop-para-ninos",
   "name": "Creación de videojuegos con GDevelop",
   "firstLevel": "Lógica y videojuegos 2D",
-  "tag": "CODIKIDS GAME DEV · NIVEL 1",
+  "tag": "CODIKIDS GAME DEV LAB · NIVEL 1",
   "short": "Fortalece la lógica, el pensamiento matemático y la resolución de problemas. Tu hijo diseña reglas, toma decisiones y comprueba sus soluciones al crear un juego 2D.",
   "intro": "¿Qué ocurre cuando tu hijo deja de limitarse a jugar y empieza a preguntarse por qué funciona un juego? Aprende a descomponer problemas, anticipar resultados y corregir errores. En 8 clases individuales en vivo de 45 minutos, crea un videojuego 2D con GDevelop como laboratorio de pensamiento lógico. Ruta independiente de Scratch, recomendada de 10 a 14 años.",
   "topics": [
@@ -273,10 +273,20 @@ export const courseWhatsApp = name => {
   return 'https://wa.me/573193579832?text=' + encodeURIComponent('Hola, ' + (keyword ? keyword + '. Me interesa' : 'me interesa') + ' la ruta ' + name + ' de CODIKIDS. ¿Me cuentan los horarios, requisitos y cupos?')
 }
 
+// Una sola página internacional: información práctica por país sin duplicar cursos.
+export const internationalPath = '/programacion-para-ninos-internacional'
+export const internationalCountries = [
+  { code: 'MX', country: 'México', title: 'Clases de programación para niños en México', detail: 'Si tu hijo está empezando, Exploradores le permite aprender desde cero. Si ya usa Scratch, revisamos su experiencia antes de recomendar Ninja o Maestro.', schedule: 'Indícanos tu ciudad o estado y los horarios que tienes libres después de la escuela: México tiene distintas zonas horarias.' },
+  { code: 'PA', country: 'Panamá', title: 'Clases de programación para niños en Panamá', detail: 'Tu hijo puede crear un videojuego, una animación o una historia interactiva desde casa. Nos enfocamos en que explique sus ideas, pruebe soluciones y aprenda a corregir errores.', schedule: 'Comparte los horarios que funcionan para tu familia y revisamos juntos la disponibilidad en horario de Panamá.' },
+  { code: 'US', country: 'Estados Unidos', title: 'Programación en español para niños en Estados Unidos', detail: 'Para familias que buscan actividades de tecnología en español, las clases se imparten en este idioma, con explicación y práctica guiada en vivo. El aprendizaje no depende de vivir en Colombia.', schedule: 'Dinos tu estado y zona horaria; coordinamos una opción compatible con la jornada escolar y los cupos disponibles.' },
+]
+export const internationalWhatsApp = country => 'https://wa.me/573193579832?text=' + encodeURIComponent('Hola, escribo desde ' + country + '. Me interesa el programa de CODIKIDS para mi hijo/a. ¿Me orientan sobre nivel, horarios y forma de pago internacional?')
+
 export const pages = {
+  [internationalPath]: { title: 'Programación para niños en México, Panamá y EE. UU. | CODIKIDS', description: 'Clases de programación en español, online y en vivo para niños de México, Panamá y familias hispanohablantes en Estados Unidos. Conoce Scratch y GDevelop.', language: 'es' },
   '/comparte-tu-experiencia': { title: 'Comparte tu experiencia en CODIKIDS', description: 'Cuéntanos tu experiencia con las clases de CODIKIDS y comparte tu comentario con otras familias, con el nombre que elijas.' },
   ...Object.fromEntries(newCourses.map(course => [course.path, { title: course.name + ' para niños' + ' | CODIKIDS', description: course.short }])),
-  '/': { title: 'CODIKIDS | Programación para niños online en Colombia', description: 'Explora las rutas de CODIKIDS: Scratch con videojuegos, animaciones e historias interactivas, GDevelop, creación web y robótica para niños.' },
+  '/': { title: 'CODIKIDS | Programación para niños online desde Colombia', description: 'Academia colombiana de programación online en español para niños de Colombia, México, Panamá y Estados Unidos. Scratch, GDevelop, creación web y robótica.' },
   '/curso-scratch-para-ninos': { title: 'Curso Scratch para niños online | CODIKIDS', description: 'Conoce Exploradores, Ninja y Maestro: 8 clases por nivel para crear videojuegos, animaciones e historias interactivas con Scratch.' },
   '/programacion-para-ninos-ibague': { title: 'Programación para niños en Ibagué, online | CODIKIDS', description: 'CODIKIDS nació en Ibagué. Conoce nuestras rutas para niños: videojuegos, animaciones e historias con Scratch, desarrollo de videojuegos con GDevelop, creación web y robótica.' },
   '/blog': { title: 'Blog de programación para niños | CODIKIDS', description: 'Guías para familias: Scratch vs Roblox Studio, beneficios de programar y edades para empezar con Scratch.' },
