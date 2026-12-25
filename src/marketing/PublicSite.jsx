@@ -58,6 +58,7 @@ function RouteShowcase() {
 
 const ProyectosScratch = lazy(() => import('../components/ProyectosScratch'))
 const DEMOS_SCRATCH = [
+ { id:'derek', nombre:'Woody al rescate', etiqueta:'MUESTRA DE PROYECTO DE CLASE · SCRATCH', descripcion:'Rescata a los juguetes, esquiva a los robots y llega a Sunnyside. Una muestra real del proyecto trabajado en CODIKIDS.', habilidad:'Movimiento, rescates, condiciones y vidas', accion:'Jugar Woody al rescate', preview:'/scratch/previews/woody-demo-cover.webp' },
  { id:'estelar', nombre:'Aventura Estelar', etiqueta:'NIVEL 1 · EXPLORADORES', descripcion:'Pilota una nave, reúne estrellas y evita meteoritos en tres mundos llenos de color.', habilidad:'Movimiento, puntos y vidas', accion:'Jugar Aventura Estelar' },
  { id:'portal', nombre:'Guardianes del Portal', etiqueta:'NIVEL 3 · MAESTRO', descripcion:'Domina el doble salto, esquiva la lava y reúne cristales para abrir cada portal.', habilidad:'Saltos, colisiones y escenarios', accion:'Jugar Guardianes del Portal' },
  { id:'bosque', nombre:'El bosque de los colores', etiqueta:'CUENTO ANIMADO · 3 MINIJUEGOS', descripcion:'Elige tu compañero y tu camino. Devuelve la luz al bosque con memoria, música y exploración.', habilidad:'Historias, decisiones e interacción', accion:'Explorar el bosque de los colores' },
@@ -71,9 +72,9 @@ function ScratchShowcase() {
  return <section id="juegos-scratch" className="m-section m-scratch-showcase" aria-labelledby="m-scratch-title">
   <span className="m-label">HECHO CON SCRATCH · JUEGA SIN REGISTRARTE</span>
   <h2 id="m-scratch-title">Primero lo juegan. Después, aprenden a crearlo.</h2>
-  <p>Prueba dos videojuegos y una historia interactiva de CODIKIDS. Son ejemplos de lo que se puede construir programando con bloques.</p>
-  <ProjectCarousel items={DEMOS_SCRATCH}>{DEMOS_SCRATCH.map((j,i)=><article className="m-card m-scratch-card" key={j.id} role="group" aria-roledescription="diapositiva" aria-label={`${i+1} de 3: ${j.nombre}`}>
-   <img src={`/scratch/previews/${j.id}.svg`} alt={`Escenario de ${j.nombre}`} width="480" height="300" loading="lazy"/>
+  <p>Juega una muestra de un proyecto trabajado en las clases de CODIKIDS, dos videojuegos de ejemplo y una historia interactiva. Explora lo que se puede construir programando con bloques.</p>
+  <ProjectCarousel items={DEMOS_SCRATCH}>{DEMOS_SCRATCH.map((j,i)=><article className="m-card m-scratch-card" key={j.id} role="group" aria-roledescription="diapositiva" aria-label={`${i+1} de ${DEMOS_SCRATCH.length}: ${j.nombre}`}>
+   <img src={j.preview || `/scratch/previews/${j.id}.svg`} alt={`Escenario de ${j.nombre}`} width="480" height="300" loading="lazy"/>
    <div className="m-scratch-copy"><span className="m-label">{j.etiqueta}</span><h3>{j.nombre}</h3><p>{j.descripcion}</p><span className="m-scratch-skill">✦ {j.habilidad}</span><a className="m-button" href={`/scratch/player.html?proyecto=${j.id}`} aria-label={j.accion} aria-haspopup="dialog" onClick={e=>abrir(e,j.id)}>{j.id==='bosque'?'Explorar el cuento':'▶ Jugar ahora'}</a></div>
   </article>)}</ProjectCarousel>
   <p className="m-small">Gratis, desde el navegador y sin iniciar sesión. Pulsa la bandera verde para comenzar.</p>

@@ -141,3 +141,5 @@
 @media(prefers-reduced-motion:reduce){.m-codi-hero-image{animation:none}.m-codi-option,.marketing .m-button{transition:none}}
 
 .mh-codi-icon{display:block;object-fit:contain;width:44px;height:44px;margin-right:2px}.mh-slides{touch-action:pan-y}
+
+.marketing .scratch-window .scratch-description{color:#d1cfea;margin:0}.mp-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.mp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
